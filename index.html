@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank officer at Central Bank of India: the job, the pay, the future</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Code+Pro:wght@400;500&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --main-color: #1297AC;
+    --main-color-dark: #056B7A;
+    --main-color-dark-2: #0D7383;
+    --main-color-light: #64BBC9;
+    --main-color-light-2: #DAF5FA;
+    --main-color-light-16: #EFF4F5;
+    --main-border-color: rgba(92, 80, 80, 0.30);
+    --lighter-border-color: #D9E4E6;
+    --color-white: #FFFFFF;
+    --color-light-grey-3: #F2F2F2;
+    --color-grey: #9B9B9B;
+    --color-dark-grey-2: #5C5050;
+    --color-dark-grey: #4A4A4A;
+    --active-green: #2DBB5D;
+    --pending-orange: #E3A77A;
+    --warning-yellow: #E39410;
+    --color-red: #D57F73;
+    --color-red-2: #CF061D;
+    --color-yellow-light: #FFF4E8;
+    --body-bg: #EFF4F5;
+    --sidebar-width: 268px;
+    --menubar-height: 58px;
+  }
+
+  body {
+    font-family: 'Source Sans Pro', -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.62;
+    color: var(--color-dark-grey-2);
+    background: var(--body-bg);
+    min-height: 100vh;
+  }
+
+  code, pre, .mono { font-family: 'Source Code Pro', ui-monospace, monospace; }
+
+  /* ── Top bar ───────────────────────────────────────────── */
+  .menubar {
+    height: var(--menubar-height);
+    background: linear-gradient(135deg, #0D7383 0%, #1297AC 50%, #15A0B5 100%);
+    display: flex; align-items: center; gap: 14px;
+    padding: 0 22px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    position: sticky; top: 0; z-index: 20;
+  }
+  .menubar h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px; font-weight: 700; letter-spacing: 1.1px;
+    text-transform: uppercase; color: #fff;
+  }
+  .menubar .sub {
+    font-size: 12.5px; color: rgba(255,255,255,0.72);
+    border-left: 1px solid rgba(255,255,255,0.3); padding-left: 14px;
+  }
+
+  /* ── Layout ────────────────────────────────────────────── */
+  .app-body { display: flex; align-items: flex-start; }
+
+  .sidebar {
+    width: var(--sidebar-width); flex-shrink: 0;
+    background: var(--color-white);
+    border-right: 1px solid var(--lighter-border-color);
+    min-height: calc(100vh - var(--menubar-height));
+    position: sticky; top: var(--menubar-height);
+    max-height: calc(100vh - var(--menubar-height));
+    overflow-y: auto;
+    padding: 20px 0 32px;
+  }
+  .sidebar__title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px; font-weight: 700; letter-spacing: 1.1px;
+    text-transform: uppercase; color: var(--color-grey);
+    padding: 0 20px 12px;
+  }
+
+  .navitem {
+    display: block; width: 100%; text-align: left;
+    background: none; border: 0; cursor: pointer;
+    font-family: inherit; font-size: 14.5px; color: var(--color-dark-grey-2);
+    padding: 11px 18px 11px 20px;
+    border-left: 3px solid transparent;
+    display: flex; align-items: baseline; gap: 9px;
+  }
+  .navitem:hover { background: var(--main-color-light-16); }
+  .navitem.active {
+    background: var(--main-color-light-2);
+    border-left-color: var(--main-color);
+    color: var(--main-color-dark);
+  }
+  .navitem.active .navitem__name { font-weight: 700; }
+  .navitem__num {
+    font-family: 'Source Code Pro', monospace; font-size: 12px;
+    color: var(--color-grey); flex-shrink: 0; width: 13px;
+  }
+  .navitem.active .navitem__num { color: var(--main-color); }
+  .navitem__name { flex: 1; }
+  .navitem__badge {
+    font-size: 10px; font-weight: 600; letter-spacing: .3px;
+    padding: 2px 7px; border-radius: 9px; white-space: nowrap;
+    flex-shrink: 0; align-self: center;
+  }
+  .badge-doc  { background: var(--active-green); color: #fff; }
+  .badge-cmp  { background: var(--main-color-light-2); color: var(--main-color-dark); border: 1px solid var(--main-color-light); }
+  .badge-off  { background: var(--color-light-grey-3); color: #857878; border: 1px solid var(--lighter-border-color); }
+  .badge-ref  { background: var(--color-yellow-light); color: #9A6407; border: 1px solid #EFD9B8; }
+
+  .sidebar__title--more {
+    margin-top: 20px; padding-top: 15px;
+    border-top: 1px solid var(--lighter-border-color);
+  }
+
+  .sidebar__legend {
+    margin: 18px 20px 0; padding-top: 16px;
+    border-top: 1px solid var(--lighter-border-color);
+    font-size: 12px; color: var(--color-grey); line-height: 1.75;
+  }
+  .sidebar__legend b { color: var(--color-dark-grey-2); font-weight: 600; }
+
+  /* ── Content ───────────────────────────────────────────── */
+  .content { flex: 1; min-width: 0; padding: 34px 52px 90px; }
+  .stage-section { display: none; }
+  .stage-section.active { display: block; }
+
+  .stage-head { margin-bottom: 26px; }
+  .stage-head .eyebrow {
+    font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700;
+    letter-spacing: 1.3px; text-transform: uppercase; color: var(--main-color);
+    margin-bottom: 7px;
+  }
+  .stage-head h2 {
+    font-family: 'Montserrat', sans-serif; font-size: 29px; font-weight: 700;
+    color: var(--color-dark-grey); letter-spacing: -0.3px; margin-bottom: 9px;
+  }
+  .stage-head .lede { font-size: 16.5px; color: #6B5F5F; }
+
+  h3 {
+    font-family: 'Montserrat', sans-serif; font-size: 17px; font-weight: 700;
+    color: var(--color-dark-grey); margin: 38px 0 13px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--lighter-border-color);
+  }
+  h4 {
+    font-family: 'Montserrat', sans-serif; font-size: 13.5px; font-weight: 600;
+    color: var(--main-color-dark); margin: 24px 0 9px;
+  }
+  p { margin-bottom: 13px; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 7px; }
+  strong { font-weight: 700; color: var(--color-dark-grey); }
+
+  code:not(pre code) {
+    background: var(--main-color-light-16); color: var(--main-color-dark);
+    padding: 1.5px 5px; border-radius: 3px; font-size: 0.875em;
+    border: 1px solid var(--lighter-border-color);
+  }
+
+  pre {
+    background: #1B2B30; color: #E4EFF1;
+    padding: 15px 18px; border-radius: 6px; overflow-x: auto;
+    font-size: 13px; line-height: 1.62; margin-bottom: 15px;
+  }
+  pre .c  { color: #7E9BA2; font-style: italic; }
+  pre .k  { color: #7FD3E3; }
+  pre .s  { color: #B8E6A0; }
+  pre .n  { color: #F0C674; }
+  pre .hl { color: #FFD9A0; font-weight: 600; }
+
+  .card {
+    background: var(--color-white); border: 1px solid var(--lighter-border-color);
+    border-radius: 7px; padding: 17px 20px; margin-bottom: 16px;
+  }
+
+  .callout {
+    border-left: 3px solid var(--main-color); background: var(--main-color-light-2);
+    padding: 13px 17px; border-radius: 0 6px 6px 0; margin: 16px 0; font-size: 14.5px;
+  }
+  .callout.warn { border-left-color: var(--warning-yellow); background: var(--color-yellow-light); }
+  .callout.stop { border-left-color: var(--color-red-2); background: #FDF1F0; }
+  .callout__label {
+    font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700;
+    letter-spacing: .9px; text-transform: uppercase; display: block; margin-bottom: 5px;
+    color: var(--main-color-dark);
+  }
+  .callout.warn .callout__label { color: #9A6407; }
+  .callout.stop .callout__label { color: var(--color-red-2); }
+  .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+
+  table { border-collapse: collapse; width: 100%; margin-bottom: 17px; font-size: 13.5px; background: #fff; }
+  th, td { text-align: left; padding: 8px 11px; border: 1px solid var(--lighter-border-color); vertical-align: top; }
+  th {
+    background: var(--main-color-light-16); font-family: 'Montserrat', sans-serif;
+    font-size: 10.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase;
+    color: var(--color-dark-grey);
+  }
+  td code { font-size: 12.5px; }
+
+  .src {
+    display: inline-block; font-family: 'Source Code Pro', monospace;
+    font-size: 11.5px; color: #7A8C90; background: var(--color-light-grey-3);
+    border: 1px solid var(--lighter-border-color); border-radius: 3px;
+    padding: 1px 6px; margin-top: 3px;
+  }
+  .src::before { content: "source  "; color: #A7B5B8; }
+
+  .term {
+    border-bottom: 1px dotted var(--main-color); cursor: help;
+    color: var(--main-color-dark); font-weight: 600;
+  }
+
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 7px; margin: 18px 0 22px; }
+  .flow__step {
+    background: #fff; border: 1px solid var(--lighter-border-color);
+    border-radius: 6px; padding: 9px 13px; font-size: 13px; min-width: 104px;
+  }
+  .flow__step.on { border-color: var(--main-color); background: var(--main-color-light-2); }
+  .flow__step.off { opacity: .58; border-style: dashed; }
+  .flow__step b { display: block; font-family: 'Source Code Pro', monospace; font-size: 13px; }
+  .flow__step span { font-size: 11px; color: var(--color-grey); }
+  .flow__arrow { align-self: center; color: var(--main-color-light); font-size: 17px; }
+
+  .stub { text-align: center; padding: 64px 26px; color: var(--color-grey); }
+  .stub__icon { font-size: 34px; margin-bottom: 14px; opacity: .45; }
+  .stub h3 { border: 0; display: inline-block; color: var(--color-dark-grey-2); margin: 0 0 8px; }
+  .stub p { max-width: 54ch; margin: 0 auto 8px; }
+
+  .footnote { font-size: 12.5px; color: var(--color-grey); margin-top: 6px; }
+
+  @media (max-width: 820px) {
+    .app-body { flex-direction: column; }
+    .sidebar { width: 100%; position: static; max-height: none; min-height: 0; border-right: 0; border-bottom: 1px solid var(--lighter-border-color); }
+    .content { padding: 24px 16px 60px; }
+  }
+
+
+  .menubar__dates { margin-left: auto; text-align: right; white-space: nowrap; font-size: 11px; line-height: 1.5; color: rgba(255,255,255,0.68); }
+  .menubar__dates b { font-family: 'Source Code Pro', monospace; font-weight: 500; color: rgba(255,255,255,0.95); }
+  .content h2 { font-family: 'Montserrat', sans-serif; font-size: 29px; font-weight: 700; color: var(--color-dark-grey); letter-spacing: -.3px; margin-bottom: 9px; }
+  .lede { font-size: 16.5px; color: #6B5F5F; }
+  section { scroll-margin-top: 160px; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 13px; margin: 0 0 16px; }
+  .tag { font-size: 10.5px; font-weight: 600; letter-spacing: .2px; padding: 1px 7px; border-radius: 9px; white-space: nowrap; border: 1px solid; }
+  .t-off { background: #E8F7EE; color: #1E7A3E; border-color: #BFE6CD; } .t-rep { background: #EEF2FB; color: #3557A8; border-color: #C9D5F0; }
+  .t-told { background: #FFF4E8; color: #8A5500; border-color: #EFD9B8; } .t-calc { background: #DAF5FA; color: #056B7A; border-color: #64BBC9; }
+  .toc { display: flex; flex-wrap: wrap; gap: 7px; margin: 4px 0 6px; }
+  .toc a { background: #fff; border: 1px solid var(--lighter-border-color); border-radius: 14px; padding: 3px 12px; font-size: 13px; color: var(--main-color-dark); text-decoration: none; }
+  .toc a:hover { background: var(--main-color-light-2); }
+  a { color: var(--main-color-dark); }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+  .herocard { margin: 0; border-top: 4px solid var(--main-color-light); } .herocard.main { border-top-color: var(--main-color-dark); }
+  .eyebrow { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--main-color-dark); }
+  .herowhen { font-size: 14.5px; margin: 3px 0 10px; }
+  .big { font-family: 'Montserrat', sans-serif; font-size: 40px; font-weight: 700; color: var(--main-color-dark); line-height: 1.1; margin-bottom: 14px; }
+  .big small { display: block; font-family: 'Source Sans Pro', sans-serif; font-size: 14px; font-weight: 400; color: #6B5F5F; margin-top: 4px; }
+  .herocard dl div { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--lighter-border-color); padding: 7px 0; }
+  .herocard dd { font-weight: 700; color: var(--color-dark-grey); white-space: nowrap; } .wide dd { white-space: normal; text-align: right; flex: 0 0 52%; }
+  .band { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-bottom: 18px; } .band .big { margin-bottom: 0; }
+  table.pick td:first-child { width: 30%; } table.pick td:nth-child(2) { width: 28%; color: #6B5F5F; } table.pick td:nth-child(3) { background: #F0FAFC; font-weight: 600; border-left: 2px solid var(--main-color-dark); border-right: 2px solid var(--main-color-dark); }
+  table.pick th:nth-child(3) { background: var(--main-color-dark); color: #fff; } table.pick tr.hot td:nth-child(2) { background: #fff; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; } tr.hot td { background: #F0FAFC; } td.now { background: #E8F7EE; }
+  table.years td:nth-child(odd) { color: #6B5F5F; width: 9%; }
+  .fig { padding: 15px 18px 8px; } .fig figcaption { font-weight: 700; color: var(--color-dark-grey); margin-bottom: 8px; }
+  .chart { display: block; width: 100%; height: auto; font-family: 'Source Sans Pro', sans-serif; }
+  .chart .grid { stroke: #E6EDEF; } .chart .axis { stroke: #B9C8CB; } .chart .tick { font-size: 12.5px; fill: #6B6B6B; } .chart .val { font-size: 13.5px; font-weight: 700; fill: #4A4A4A; }
+  .chart .col { fill: #1297AC; } .chart .hit:hover .col { fill: #056B7A; } .chart .cross { stroke: #9B9B9B; stroke-dasharray: 3 3; opacity: 0; } .chart .hit:hover .cross { opacity: 1; }
+  .legend { display: flex; gap: 20px; font-size: 13px; margin-bottom: 4px; } .legend i { display: inline-block; width: 16px; height: 3px; border-radius: 2px; margin-right: 7px; vertical-align: middle; }
+  #tip { position: fixed; display: none; background: #1B2B30; color: #fff; font-size: 13px; line-height: 1.5; padding: 7px 11px; border-radius: 5px; pointer-events: none; z-index: 30; white-space: pre-line; }
+  .srcs { columns: 2; column-gap: 40px; font-size: 13.5px; } .srcs li { break-inside: avoid; }
+  .stage-section td { padding-top: 6px; padding-bottom: 6px; line-height: 1.45; } .stage-section th { padding-top: 7px; padding-bottom: 7px; } .stage-section li { margin-bottom: 5px; }
+  .stage-section h2 { font-size: 25px; margin-bottom: 4px; } .stage-section .lede { margin-bottom: 14px; }
+  .sidebar { padding-top: 16px; } .sidebar__title { padding-bottom: 7px; } .sidebar__title--more { margin-top: 10px; padding-top: 12px; }
+  .navitem { padding-top: 7px; padding-bottom: 7px; } .navitem__num { width: 17px; }
+  .navitem:focus-visible, .pager button:focus-visible { outline: 2px solid var(--main-color-dark); outline-offset: -2px; }
+  .sidebar__legend .key { display: block; margin: 6px 0 0; font-size: 12px; } .sidebar__legend .key > span { display: block; margin-bottom: 5px; line-height: 1.5; }
+  .stage-section > h3:first-child { margin-top: 0; } .content { padding-top: 28px; padding-bottom: 40px; }
+  .pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--lighter-border-color); }
+  .pager button { background: #fff; border: 1px solid var(--lighter-border-color); border-radius: 6px; padding: 7px 14px; font: inherit; font-size: 14px; color: var(--main-color-dark); cursor: pointer; } .pager button:hover { background: var(--main-color-light-2); }
+  .printkey { display: none; }
+  @media print {
+    .printkey { display: block; }
+    .sidebar, .pager { display: none !important; } .app-body, .stage-section { display: block !important; }
+    @page { size: A4 landscape; margin: 10mm; }
+    * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    body { background: #fff; font-size: 13px; } .menubar { position: static; } .content { padding: 16px 4px; } .toc { display: none; }
+    h3, h4 { break-after: avoid; } tr, .card, .callout, figure { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="menubar">
+  <h1>Bank Officer Job</h1>
+  <div class="sub">Central Bank of India: the pay and the future</div>
+  <div class="menubar__dates">Created &nbsp;<b>27 Dec 2026, 9:28 PM</b><br>Last updated &nbsp;<b>27 Dec 2026, 9:44 PM</b></div>
+</div>
+<div class="app-body">
+<nav class="sidebar" aria-label="Sections"><div class="sidebar__title">The job</div><button class="navitem" data-go="s1" data-sec="1"><span class="navitem__num">1</span><span class="navitem__name">The short answer</span></button><button class="navitem" data-go="s2" data-sec="2"><span class="navitem__num">2</span><span class="navitem__name">The job and the seven levels</span></button><button class="navitem" data-go="s3" data-sec="3"><span class="navitem__num">3</span><span class="navitem__name">How to get this job</span></button><button class="navitem" data-go="s4" data-sec="4"><span class="navitem__num">4</span><span class="navitem__name">From exam to officer</span></button><div class="sidebar__title sidebar__title--more">Money and growth</div><button class="navitem" data-go="s5" data-sec="5"><span class="navitem__num">5</span><span class="navitem__name">Salary today</span></button><button class="navitem" data-go="s6" data-sec="6"><span class="navitem__num">6</span><span class="navitem__name">Salary growth in 20 years</span></button><button class="navitem" data-go="s7" data-sec="7"><span class="navitem__num">7</span><span class="navitem__name">Pay with age</span></button><button class="navitem" data-go="s8" data-sec="8"><span class="navitem__num">8</span><span class="navitem__name">Promotions and transfers</span></button><div class="sidebar__title sidebar__title--more">The bank and checks</div><button class="navitem" data-go="s9" data-sec="9"><span class="navitem__num">9</span><span class="navitem__name">The bank and its news</span></button><button class="navitem" data-go="s10" data-sec="10"><span class="navitem__num">10</span><span class="navitem__name">Branches in Tamil Nadu</span></button><button class="navitem" data-go="s11" data-sec="11"><span class="navitem__num">11</span><span class="navitem__name">The letter and salary slip</span></button><button class="navitem" data-go="s12" data-sec="12"><span class="navitem__num">12</span><span class="navitem__name">How it was worked out</span></button><button class="navitem" data-go="s13" data-sec="13"><span class="navitem__num">13</span><span class="navitem__name">Sources</span></button><div class="sidebar__legend"><b>How sure each fact is</b><div class="key"><span><span class="tag t-off">official</span> from the bank, IBPS, a government or union document.</span><span><span class="tag t-rep">reported</span> from a news or banking website, not checked against an official paper.</span><span><span class="tag t-calc">worked out</span> calculated from the official pay rules.</span></div></div></nav>
+<main class="content">
+<section class="stage-section active" id="s1" data-sec="1"><h2>Bank officer at Central Bank of India: the job, the pay, the future</h2><p class="lede">A simple guide to the Assistant Manager post, made from public sources on 27 December 2026. It is not an official page of the bank.</p>
+
+
+<div class="printkey"><div class="key"><span><span class="tag t-off">official</span> from the bank, IBPS, a government or union document.</span><span><span class="tag t-rep">reported</span> from a news or banking website, not checked against an official paper.</span><span><span class="tag t-calc">worked out</span> calculated from the official pay rules.</span></div></div><h3>1. The short answer</h3>
+<p>This guide follows an officer who came through <strong>Route 2, the bank's own Credit Officer course</strong>, became an officer in late 2026 at age 30, and is posted in Ahmedabad. Route 1, the common IBPS <span class="term" title="Probationary Officer: a newly joined officer, on trial for 2 years">PO</span> exam, leads to the same post and is there to compare.</p>
+<div class="card herocard main band"><div><div class="eyebrow">Route 2: Credit Officer course</div><p class="herowhen">Officer since late 2026, posted in Ahmedabad</p><div class="big">₹82,200<small>about, take-home a month, before small deductions and any loan</small></div></div><dl><div><dt>Pay before deductions, a month</dt><dd>about ₹88,800</dd></div><div><dt>Pay before deductions, a year</dt><dd>about ₹10.7 lakh</dd></div><div><dt>CTC a year (pay + bank's pension share)</dt><dd>about ₹11.7 lakh</dd></div></dl></div>
+<table class="pick"><thead><tr><th></th><th>Route 1: IBPS PO exam</th><th>Route 2: Credit Officer course (this guide)</th></tr></thead><tbody><tr class="hot"><td><strong>Take-home a month, before small deductions and any loan</strong></td><td class="num">about ₹85,500</td><td class="num"><strong>about ₹82,200</strong></td></tr><tr><td>Pay before deductions, a month</td><td class="num">about ₹92,300</td><td class="num">about ₹88,800</td></tr><tr><td>Pay before deductions, a year</td><td class="num">about ₹11.1 lakh</td><td class="num">about ₹10.7 lakh</td></tr><tr><td><strong><span class="term" title="Cost to company: the pay plus what the bank puts into the pension">CTC</span> a year</strong> (pay + bank's pension share)</td><td class="num">about ₹12.2 lakh</td><td class="num"><strong>about ₹11.7 lakh</strong></td></tr><tr><td>Officer since</td><td>about mid-2025 (example)</td><td>5 October or 7 December 2026</td></tr><tr><td>Exams</td><td>IBPS prelims, mains, interview</td><td>The bank's own test and interview, then the <span class="term" title="Diploma in Banking and Finance: an exam of the Indian Institute of Banking and Finance, equal to JAIIB">DBF</span> exam</td></tr><tr><td>Training</td><td>3 weeks at the bank's own centre</td><td>9 months in Bangalore, then 3 months in a branch</td></tr><tr><td>Pay during training</td><td>full officer pay</td><td>₹2,500 a month, then ₹10,000 a month in the branch</td></tr><tr><td>Course fee</td><td>none</td><td>₹3.35 lakh plus GST; the bank pays the fee back in parts, from the 6th to the 10th year</td></tr><tr><td>Course loan</td><td>none</td><td>up to ₹4.75 lakh, if taken</td></tr><tr><td>Bond</td><td>about ₹2 lakh, not confirmed</td><td>5 years, ₹3.35 lakh</td></tr><tr><td>Probation ends</td><td>about mid-2027</td><td>October or December 2028</td></tr><tr><td>Can be a Manager, at the earliest</td><td>about April 2029</td><td>about April 2030</td></tr></tbody></table>
+<ul><li><strong>Same post and same pay scale on both routes.</strong> The ₹3,300 gap is one yearly increment, only because the Route 1 example joined in mid-2025. An IBPS PO who joined in late 2026 would also get about ₹82,200. The probation and Manager dates differ for the same reason.</li><li><strong>If there is a course loan,</strong> the EMI could be about ₹6,000 to ₹9,900 a month. That would leave about ₹72,300 to ₹76,200 (worked out, see <a href="#s5">section 5</a>).</li><li><strong>An extra increment is possible.</strong> The DBF exam can be converted to <span class="term" title="Junior Associate of the Indian Institute of Bankers: the first of the two banking exams">JAIIB</span> <span class="tag t-off">official</span>, and JAIIB normally adds one increment, about ₹3,260 a month. Ask the bank whether it counts after a conversion.</li><li>It is a permanent post in a government bank, with 2 years of probation first.</li><li>The pay grows slowly but surely: a yearly increment, a price-linked rise every 3 months, and a new pay agreement about every 5 years.</li><li>The main cost of the job is transfers. An officer can be posted anywhere in India. A posting in the home state is possible, but nobody can promise it.</li></ul>
+<div class="pager"><span></span><button data-go="s2">The job and the seven levels →</button></div></section>
+<section class="stage-section" id="s2" data-sec="2"><h3>2. The job and the seven levels</h3>
+<ul><li><strong>Post:</strong> Assistant Manager. In bank language: officer in Junior Management Grade Scale I (<span class="term" title="Junior Management Grade Scale I: the first officer level in a government bank">JMGS-I</span>), the first officer level. A new one is called a Probationary Officer (<span class="term" title="Probationary Officer: a newly joined officer, on trial for 2 years">PO</span>).</li><li><strong>Work:</strong> checking and processing loans, following up repayments, and general branch work. "Credit Officer" is the bank's own name for people from its course. An officer at the loans desk may also use it.</li><li><strong>Bank:</strong> Central Bank of India, one of the 12 government-owned banks. It is not the Reserve Bank of India (<span class="term" title="Reserve Bank of India: the regulator of all banks">RBI</span>).</li></ul>
+<h4>The seven officer levels</h4>
+<table class=""><thead><tr><th>Level</th><th>Title</th><th>Take-home a month, at the start <span class="tag t-calc">worked out</span></th><th>Basic pay a month <span class="tag t-off">official</span></th><th>Years needed in the level below</th><th>Exam or test to clear</th><th>Also needed</th><th>Earliest on paper, if joined in late 2026 at 30</th></tr></thead><tbody><tr class="hot"><td><strong>I (starts here)</strong></td><td>Assistant Manager</td><td class="num">₹82,200</td><td>₹48,480 to ₹85,920</td><td>-</td><td>Entry test, course and <span class="term" title="Diploma in Banking and Finance: an exam of the Indian Institute of Banking and Finance, equal to JAIIB">DBF</span>: done</td><td>-</td><td>late 2026, age 30</td></tr><tr><td>II</td><td>Manager</td><td class="num">₹1,03,200</td><td>₹64,820 to ₹93,960</td><td>3 with the written test, 5 without</td><td>Written test + interview</td><td>2 years in a row in a rural branch</td><td>April 2030, age 33</td></tr><tr><td>III</td><td>Senior Manager</td><td class="num">₹1,31,300</td><td>₹85,920 to ₹1,05,280</td><td>3 with the written test, 5 without</td><td>Written test + interview</td><td>3 years in rural or small-town branches</td><td>April 2033, age 36</td></tr><tr><td>IV</td><td>Chief Manager</td><td class="num">₹1,53,800</td><td>₹1,02,300 to ₹1,20,940</td><td>3 with the written test, 5 without</td><td>Written test + interview + computer test</td><td>-</td><td>April 2036, age 39</td></tr><tr><td>V</td><td>Assistant General Manager (<span class="term" title="Assistant General Manager">AGM</span>)</td><td class="num">₹1,75,500</td><td>₹1,20,940 to ₹1,35,020</td><td>3 with the written test, 5 without</td><td>Written test + interview + computer test + group discussion</td><td>5 years of branch work</td><td>April 2039, age 42</td></tr><tr><td>VI</td><td>Deputy General Manager (<span class="term" title="Deputy General Manager">DGM</span>)</td><td class="num">₹1,98,700</td><td>₹1,40,500 to ₹1,56,500</td><td>about 3, and 15 in all</td><td>Written test + interview</td><td>-</td><td>about 2042, age 45</td></tr><tr><td>VII</td><td>General Manager (<span class="term" title="General Manager">GM</span>)</td><td class="num">₹2,16,700</td><td>₹1,56,500 to ₹1,73,860</td><td>about 3, and 18 in all</td><td>Interview</td><td>2 years left before retirement</td><td>about 2045, age 48</td></tr></tbody></table>
+<ul><li>Pay is at today's rates. It will be higher by the time an officer reaches each level.</li><li><strong>Yes, there is an extra test at almost every step.</strong> It is the bank's own promotion test, held once a year. It is separate from the entry exam. IBPS conducts it for the bank.</li><li><strong>An officer can also go up to AGM without the written test,</strong> but the wait is then 5 years at each level instead of 3.</li><li><strong><span class="term" title="Junior Associate of the Indian Institute of Bankers: the first of the two banking exams">JAIIB</span> and <span class="term" title="Certified Associate of the Indian Institute of Bankers: the harder of the two banking exams">CAIIB</span> are not compulsory</strong> for promotion under the bank's newest notice (October 2026). They still help: more pay, and CAIIB cuts the 5-year wait to 4.</li><li><strong>The last column is the fastest the rules allow.</strong> Completing the years only lets an officer apply. Posts are limited and get fewer at each level, so most officers take much longer.</li><li><strong>Where the years and exams come from:</strong> II to V are from reports of the bank's 2026 notice. VI and VII are from Punjab National Bank's policy, because Central Bank's own rule for them was not found. Bank of India asks for 2 years, not 3, for VII.</li></ul>
+<div class="pager"><button data-go="s1">← The short answer</button><button data-go="s3">How to get this job →</button></div></section>
+<section class="stage-section" id="s3" data-sec="3"><h3>3. How to get this job</h3>
+<h4>Route 1: the IBPS PO exam</h4>
+<p>IBPS is the body that runs one common exam for the government banks. It is not a bank. SBI has its own separate exam. The facts below are for the 2024 exam, the one that fits joining in mid-2025 <span class="tag t-off">official</span>.</p>
+<ol><li><strong>Who can apply:</strong> any degree, age 20 to 30 (more for reserved categories).</li><li><strong>Prelims:</strong> 100 questions, 100 marks, 1 hour (English 30, Maths 35, Reasoning 35).</li><li><strong>Mains:</strong> 155 questions, 200 marks, 3 hours, plus a letter and an essay for 25 marks in 30 minutes.</li><li>A wrong answer loses a quarter of the marks for that question.</li><li><strong>Interview:</strong> 100 marks; at least 40% needed (35% for reserved categories).</li><li><strong>Final rank:</strong> Mains 80%, interview 20%.</li></ol>
+<ul><li>Dates: applications August 2024, prelims October 2024, mains November 2024, interviews January-February 2025, bank allotted 1 April 2025.</li><li>Posts: 6,344 across the banks; Central Bank of India took 1,500.</li><li>Lowest final score selected, all banks (out of 100): general 42.69, OBC 40.18, EWS 39.93, SC 35.91, ST 33.69.</li></ul>
+<ul><li><strong>Training:</strong> 3 weeks at one of the bank's own centres, then a branch posting. A new <span class="term" title="Probationary Officer: a newly joined officer, on trial for 2 years">PO</span> is an officer on full pay from the first day. This is from the bank's notice to its 2026 batch <span class="tag t-off">official</span>.</li></ul>
+<h4>Route 2: the bank's own Credit Officer course, PGDBF</h4>
+<ol><li><strong>Who can apply:</strong> any degree with 60% (55% for reserved categories), age 20 to 30.</li><li><strong>Online test:</strong> 120 questions and marks (English, Maths, Reasoning, Banking awareness, 30 each), plus a letter and an essay for 30 marks.</li><li><strong>Interview:</strong> 50 marks; at least 50% needed (45% for reserved categories).</li><li><strong>A one-year banking diploma (<span class="term" title="Post Graduate Diploma in Banking and Finance: the one-year course">PGDBF</span>):</strong> 9 months of classes in Bangalore, then 3 months in a branch. The candidate must also pass the <span class="term" title="Diploma in Banking and Finance: an exam of the Indian Institute of Banking and Finance, equal to JAIIB">DBF</span> banking exam.</li><li><strong>Only then</strong> does the candidate become an officer with full pay.</li></ol>
+<ul><li>Pay during the course: ₹2,500 a month for 9 months, then ₹10,000 a month for 3 months.</li><li>Course fee: ₹3.35 lakh plus GST, paid by the candidate. The bank lends up to ₹4.75 lakh for the fee, laptop, books and exams <span class="tag t-off">official</span>.</li><li><strong>The bank pays back the fee, but slowly:</strong> after 5 years of service, one fifth (₹67,000) each year from the 6th to the 10th year. GST and loan interest are not paid back <span class="tag t-off">official</span>.</li><li>Dates: exam 5 April 2025, interviews 23 to 29 July 2025, 1,000 people shortlisted, classes from about October 2025.</li><li><strong>First batch became officers on 5 October 2026:</strong> 721 of 930. The other 209 still had to pass the DBF exam in November 2026 <span class="tag t-rep">reported</span>. The second batch was called for 7 December 2026 <span class="tag t-off">official</span>.</li></ul>
+<h4>How hard it is to get in</h4>
+<ul><li>IBPS PO has three rounds and one national rank list. The course route has a test, an interview, a study year and another exam.</li><li>Neither says how many people applied, so there is no "1 in so many" figure here. Clearing either is a real achievement.</li><li>There is a third way, Zone Based Officer, for people who already have bank experience. They stay in one zone until Scale III.</li></ul>
+<div class="pager"><button data-go="s2">← The job and the seven levels</button><button data-go="s4">From exam to officer →</button></div></section>
+<section class="stage-section" id="s4" data-sec="4"><h3>4. From exam to officer</h3>
+<table class=""><thead><tr><th>Step</th><th>When</th></tr></thead><tbody><tr><td>The bank's online test</td><td>5 April 2025</td></tr><tr><td>Interview</td><td>23 to 29 July 2025</td></tr><tr><td>9 months of classes in Bangalore</td><td>from about October 2025</td></tr><tr><td>3 months in a branch</td><td>until 28 September 2026 (first batch)</td></tr><tr><td><strong>Officer, first batch</strong></td><td>5 October 2026</td></tr><tr><td><strong>Officer, second batch</strong></td><td>7 December 2026</td></tr><tr><td>First increment</td><td>October or December 2027</td></tr><tr><td>Probation ends</td><td>October or December 2028</td></tr><tr><td>Bond ends</td><td>October or December 2031</td></tr></tbody></table>
+<ul><li><strong>The date that counts is the appointment as an officer,</strong> not the start of the course. Increments, probation, bond and promotion all run from it.</li><li><strong>Check the appointment letter.</strong> 209 of the 930 people in the first batch had finished the course but still had to pass the <span class="term" title="Diploma in Banking and Finance: an exam of the Indian Institute of Banking and Finance, equal to JAIIB">DBF</span> exam in November 2026 <span class="tag t-rep">reported</span>. They become officers only after passing it.</li><li><strong>Bond:</strong> ₹3.35 lakh for leaving within 5 years, and any course loan has to be repaid too <span class="tag t-rep">reported</span>. The fee refund is also lost <span class="tag t-off">official</span>.</li></ul>
+<div class="pager"><button data-go="s3">← How to get this job</button><button data-go="s5">Salary today →</button></div></section>
+<section class="stage-section" id="s5" data-sec="5"><h3>5. Salary today</h3>
+<p>At the rates for November 2026 to January 2027, posted in Ahmedabad, with no increment yet (worked out from official rates). Each line is rounded to the nearest rupee.</p>
+<table class=""><thead><tr><th></th><th>A month</th><th>A year</th></tr></thead><tbody><tr><td>Basic pay</td><td class="num">₹48,480</td><td class="num">₹5,81,760</td></tr><tr><td>Special allowance (26.5% of basic)</td><td class="num">₹12,847</td><td class="num">₹1,54,166</td></tr><tr><td>Learning allowance</td><td class="num">₹850</td><td class="num">₹10,200</td></tr><tr><td><span class="term" title="Extra pay that rises with prices; changed every 3 months">Dearness allowance, DA</span> (31.33% of the three above)</td><td class="num">₹19,480</td><td class="num">₹2,33,761</td></tr><tr><td>House rent allowance (10% of basic)</td><td class="num">₹4,848</td><td class="num">₹58,176</td></tr><tr><td>City allowance</td><td class="num">₹2,300</td><td class="num">₹27,600</td></tr><tr><td><strong>Pay before deductions</strong></td><td class="num"><strong>₹88,805</strong></td><td class="num"><strong>₹10,65,664</strong></td></tr><tr><td>Pension saving, <span class="term" title="National Pension System: the officer’s retirement savings account">NPS</span> (10% of basic + its DA)</td><td class="num">-₹6,367</td><td class="num">-₹76,403</td></tr><tr><td>Professional tax (Gujarat, assumed)</td><td class="num">-₹200</td><td class="num">-₹2,400</td></tr><tr><td>Income tax (new system)</td><td class="num">₹0</td><td class="num">₹0</td></tr><tr class="hot"><td><strong>Take-home</strong></td><td class="num"><strong>₹82,238</strong></td><td class="num"><strong>₹9,86,861</strong></td></tr></tbody></table>
+<h4>CTC</h4>
+<table class=""><thead><tr><th></th><th>A year</th></tr></thead><tbody><tr><td>Pay before deductions</td><td class="num">₹10,65,664</td></tr><tr><td>Bank's share into the pension (14%)</td><td class="num">₹1,06,964</td></tr><tr class="hot"><td><strong><span class="term" title="Cost to company: the pay plus what the bank puts into the pension">CTC</span></strong></td><td class="num"><strong>₹11,72,627</strong></td></tr></tbody></table>
+<ul><li>No income tax now: a salary up to about ₹12.75 lakh a year is tax-free in the new system.</li><li><strong>What the slip may show:</strong> small deductions (union fee, insurance, welfare fund) can take a little more. So the real figure may be a little lower.</li><li><strong>Banking websites quote less:</strong> ₹65,000 to ₹77,000 for this post, at the older DA of 27.83%. The figure here is higher because it is worked out from the official rates, with the full Ahmedabad house rent allowance. A salary slip is the real test.</li></ul>
+<h4>If there is a course loan</h4>
+<p>An example, for the full ₹4.75 lakh at 9% interest <span class="tag t-calc">worked out</span>. The 9% is assumed. Repayment starts right after the course <span class="tag t-off">official</span>.</p>
+<table class=""><thead><tr><th>Paid back over</th><th>EMI a month</th><th>Take-home left</th></tr></thead><tbody><tr><td>5 years</td><td class="num">about ₹9,900</td><td class="num">about ₹72,300</td></tr><tr><td>7 years</td><td class="num">about ₹7,600</td><td class="num">about ₹74,600</td></tr><tr><td>10 years</td><td class="num">about ₹6,000</td><td class="num">about ₹76,200</td></tr></tbody></table>
+<h4>On top of the salary</h4>
+<p>These are from the bank's own paper for its new officers, June 2024 <span class="tag t-off">official</span>. They are not in the CTC above.</p>
+<table class=""><thead><tr><th>Benefit</th><th>Amount</th></tr></thead><tbody><tr><td>Rent paid by the bank</td><td>Up to ₹20,000 a month in the top class of city, ₹15,500 in the next. The officer then gets no house rent allowance, so take-home falls to about ₹77,200 but the rent is paid</td></tr><tr><td>Yearly bonus (<span class="term" title="Performance Linked Incentive: a yearly bonus tied to the growth in the bank’s operating profit">PLI</span>)</td><td>Up to 15 days of basic + DA when the bank's operating profit grows more than 15%: about ₹32,000 for a full year</td></tr><tr><td>Medical aid</td><td>₹13,000 a year, and health insurance of ₹4 lakh for the officer and dependants</td></tr><tr><td>Local travel</td><td>₹10,000 a year without bills, or petrol for an own vehicle</td></tr><tr><td>Phone and newspaper</td><td>₹500 a month, and ₹525 every 3 months</td></tr><tr><td>Staff home loan</td><td>Up to ₹80 lakh, after 2 years of service and confirmation</td></tr><tr><td>Staff car loan</td><td>Up to ₹15 lakh, on the same condition</td></tr></tbody></table>
+<h4>The increment cycle</h4>
+<p>An officer gets one increment every year, in the month of joining. Each one adds ₹2,000 to basic pay and about ₹3,260 to take-home.</p>
+<table class=""><thead><tr><th>Increments</th><th>Basic</th><th>Take-home a month</th><th>CTC a year</th><th>When</th></tr></thead><tbody><tr><td>0</td><td class="num">₹48,480</td><td class="num">₹82,238</td><td class="num">₹11.7 lakh</td><td class="now"><strong>now</strong></td></tr><tr><td>1</td><td class="num">₹50,480</td><td class="num">₹85,498</td><td class="num">₹12.2 lakh</td><td>late 2027</td></tr><tr><td>2</td><td class="num">₹52,480</td><td class="num">₹88,758</td><td class="num">₹12.7 lakh</td><td>late 2028</td></tr><tr><td>3</td><td class="num">₹54,480</td><td class="num">₹92,018</td><td class="num">₹13.1 lakh</td><td>late 2029</td></tr><tr><td>4</td><td class="num">₹56,480</td><td class="num">₹95,278</td><td class="num">₹13.6 lakh</td><td>late 2030</td></tr><tr><td>5</td><td class="num">₹58,480</td><td class="num">₹98,363</td><td class="num">₹14.1 lakh</td><td>late 2031</td></tr></tbody></table>
+<p>All at today's rates. The two banking exams add extra increments: <span class="term" title="Junior Associate of the Indian Institute of Bankers: the first of the two banking exams">JAIIB</span> gives 1, <span class="term" title="Certified Associate of the Indian Institute of Bankers: the harder of the two banking exams">CAIIB</span> gives 2 <span class="tag t-off">official</span>. An officer from this course has already passed <span class="term" title="Diploma in Banking and Finance: an exam of the Indian Institute of Banking and Finance, equal to JAIIB">DBF</span>, which IIBF converts to JAIIB on request <span class="tag t-off">official</span>.</p>
+<div class="pager"><button data-go="s4">← From exam to officer</button><button data-go="s6">Salary growth in 20 years →</button></div></section>
+<section class="stage-section" id="s6" data-sec="6"><h3>6. Salary growth in 20 years</h3>
+<p>A new officer's monthly pay before deductions, in the same post and in Ahmedabad, each November (worked out from the official pay agreements).</p>
+<ul><li><strong>2006: ₹13,716. 2016: ₹40,746. 2026: ₹88,805.</strong></li><li>That is 6.5 times in 20 years, about 9.8% a year. In the last 10 years it was 2.2 times, about 8.1% a year.</li><li>In the last 10 years prices rose 1.6 times by the index banks use, so the pay grew faster than prices.</li><li>This is only the pay of the post. A person also gets increments. Someone who joined in November 2006 and was never promoted would get about ₹1,68,900 a month today.</li></ul>
+<figure class="card fig"><figcaption>A new officer’s monthly pay before deductions, each November</figcaption><svg class="chart" viewBox="0 0 1200 300" role="img" aria-label="Monthly pay of a new officer, 2006 to 2026"><line x1="56" x2="1186" y1="266.0" y2="266.0" class="axis"/><text x="48" y="270.0" class="tick" text-anchor="end">0</text><line x1="56" x2="1186" y1="206.0" y2="206.0" class="grid"/><text x="48" y="210.0" class="tick" text-anchor="end">₹25k</text><line x1="56" x2="1186" y1="146.0" y2="146.0" class="grid"/><text x="48" y="150.0" class="tick" text-anchor="end">₹50k</text><line x1="56" x2="1186" y1="86.0" y2="86.0" class="grid"/><text x="48" y="90.0" class="tick" text-anchor="end">₹75k</text><line x1="56" x2="1186" y1="26.0" y2="26.0" class="grid"/><text x="48" y="30.0" class="tick" text-anchor="end">₹100k</text><g class="hit" data-tip="2006: ₹13,716 a month"><rect x="56.0" y="26" width="53.8" height="240" fill="transparent"/><path class="col" d="M61.0,266 v-28.9 q0,-4 4,-4 h35.8 q4,0 4,4 v28.9 z"/></g><text x="82.9" y="288" class="tick" text-anchor="middle">2006</text><text x="82.9" y="226.1" class="val" text-anchor="middle">₹13,716</text><g class="hit" data-tip="2007: ₹17,316 a month"><rect x="109.8" y="26" width="53.8" height="240" fill="transparent"/><path class="col" d="M114.8,266 v-37.6 q0,-4 4,-4 h35.8 q4,0 4,4 v37.6 z"/></g><text x="136.7" y="288" class="tick" text-anchor="middle">2007</text><g class="hit" data-tip="2008: ₹18,796 a month"><rect x="163.6" y="26" width="53.8" height="240" fill="transparent"/><path class="col" d="M168.6,266 v-41.1 q0,-4 4,-4 h35.8 q4,0 4,4 v41.1 z"/></g><text x="190.5" y="288" class="tick" text-anchor="middle">2008</text><g class="hit" data-tip="2009: ₹20,905 a month"><rect x="217.4" y="26" width="53.8" height="240" fill="transparent"/><path class="col" d="M222.4,266 v-46.2 q0,-4 4,-4 h35.8 q4,0 4,4 v46.2 z"/></g><text x="244.3" y="288" class="tick" text-anchor="middle">2009</text><g class="hit" data-tip="2010: ₹22,972 a month"><rect x="271.2" y="26" width="53.8" height="240" fill="transparent"/><path class="col" d="M276.2,266 v-51.1 q0,-4 4,-4 h35.8 q4,0 4,4 v51.1 z"/></g><text x="298.1" y="288" class="tick" text-anchor="middle">2010</text><g class="hit" data-tip="2011: ₹24,994 a month"><rect x="325.0" y="26" width="53.8" height="240" fill="transparent"/><path class="col" d="M330.0,266 v-56.0 q0,-4 4,-4 h35.8 q4,0 4,4 v56.0 z"/></g><text x="352.0" y="288" class="tick" text-anchor="middle">2011</text><text x="352.0" y="199.0" class="val" text-anchor="middle">₹24,994</text><g class="hit" data-tip="2012: ₹31,323 a month"><rect x="378.9" y="26" width="53.8" height="240" fill="transparent"/><path class="col" d="M383.9,266 v-71.2 q0,-4 4,-4 h35.8 q4,0 4,4 v71.2 z"/></g><text x="405.8" y="288" class="tick" text-anchor="middle">2012</text><g class="hit" data-tip="2013: ₹34,669 a month"><rect x="432.7" y="26" width="53.8" height="240" fill="transparent"/><path class="col" d="M437.7,266 v-79.2 q0,-4 4,-4 h35.8 q4,0 4,4 v79.2 z"/></g><text x="459.6" y="288" class="tick" text-anchor="middle">2013</text><g class="hit" data-tip="2014: ₹36,992 a month"><rect x="486.5" y="26" width="53.8" height="240" fill="transparent"/><path class="col" d="M491.5,266 v-84.8 q0,-4 4,-4 h35.8 q4,0 4,4 v84.8 z"/></g><text x="513.4" y="288" class="tick" text-anchor="middle">2014</text><g class="hit" data-tip="2015: ₹38,703 a month"><rect x="540.3" y="26" width="53.8" height="240" fill="transparent"/><path class="col" d="M545.3,266 v-88.9 q0,-4 4,-4 h35.8 q4,0 4,4 v88.9 z"/></g><text x="567.2" y="288" class="tick" text-anchor="middle">2015</text><g class="hit" data-tip="2016: ₹40,746 a month"><rect x="594.1" y="26" width="53.8" height="240" fill="transparent"/><path class="col" d="M599.1,266 v-93.8 q0,-4 4,-4 h35.8 q4,0 4,4 v93.8 z"/></g><text x="621.0" y="288" class="tick" text-anchor="middle">2016</text><text x="621.0" y="161.2" class="val" text-anchor="middle">₹40,746</text><g class="hit" data-tip="2017: ₹48,275 a month"><rect x="647.9" y="26" width="53.8" height="240" fill="transparent"/><path class="col" d="M652.9,266 v-111.9 q0,-4 4,-4 h35.8 q4,0 4,4 v111.9 z"/></g><text x="674.8" y="288" class="tick" text-anchor="middle">2017</text><g class="hit" data-tip="2018: ₹50,982 a month"><rect x="701.7" y="26" width="53.8" height="240" fill="transparent"/><path class="col" d="M706.7,266 v-118.4 q0,-4 4,-4 h35.8 q4,0 4,4 v118.4 z"/></g><text x="728.6" y="288" class="tick" text-anchor="middle">2018</text><g class="hit" data-tip="2019: ₹54,255 a month"><rect x="755.5" y="26" width="53.8" height="240" fill="transparent"/><path class="col" d="M760.5,266 v-126.2 q0,-4 4,-4 h35.8 q4,0 4,4 v126.2 z"/></g><text x="782.4" y="288" class="tick" text-anchor="middle">2019</text><g class="hit" data-tip="2020: ₹57,290 a month"><rect x="809.3" y="26" width="53.8" height="240" fill="transparent"/><path class="col" d="M814.3,266 v-133.5 q0,-4 4,-4 h35.8 q4,0 4,4 v133.5 z"/></g><text x="836.2" y="288" class="tick" text-anchor="middle">2020</text><g class="hit" data-tip="2021: ₹60,057 a month"><rect x="863.1" y="26" width="53.8" height="240" fill="transparent"/><path class="col" d="M868.1,266 v-140.1 q0,-4 4,-4 h35.8 q4,0 4,4 v140.1 z"/></g><text x="890.0" y="288" class="tick" text-anchor="middle">2021</text><text x="890.0" y="114.9" class="val" text-anchor="middle">₹60,057</text><g class="hit" data-tip="2022: ₹73,941 a month"><rect x="917.0" y="26" width="53.8" height="240" fill="transparent"/><path class="col" d="M922.0,266 v-173.5 q0,-4 4,-4 h35.8 q4,0 4,4 v173.5 z"/></g><text x="943.9" y="288" class="tick" text-anchor="middle">2022</text><g class="hit" data-tip="2023: ₹79,124 a month"><rect x="970.8" y="26" width="53.8" height="240" fill="transparent"/><path class="col" d="M975.8,266 v-185.9 q0,-4 4,-4 h35.8 q4,0 4,4 v185.9 z"/></g><text x="997.7" y="288" class="tick" text-anchor="middle">2023</text><g class="hit" data-tip="2024: ₹81,655 a month"><rect x="1024.6" y="26" width="53.8" height="240" fill="transparent"/><path class="col" d="M1029.6,266 v-192.0 q0,-4 4,-4 h35.8 q4,0 4,4 v192.0 z"/></g><text x="1051.5" y="288" class="tick" text-anchor="middle">2024</text><g class="hit" data-tip="2025: ₹84,204 a month"><rect x="1078.4" y="26" width="53.8" height="240" fill="transparent"/><path class="col" d="M1083.4,266 v-198.1 q0,-4 4,-4 h35.8 q4,0 4,4 v198.1 z"/></g><text x="1105.3" y="288" class="tick" text-anchor="middle">2025</text><g class="hit" data-tip="2026: ₹88,805 a month"><rect x="1132.2" y="26" width="53.8" height="240" fill="transparent"/><path class="col" d="M1137.2,266 v-209.1 q0,-4 4,-4 h35.8 q4,0 4,4 v209.1 z"/></g><text x="1159.1" y="288" class="tick" text-anchor="middle">2026</text><text x="1159.1" y="45.9" class="val" text-anchor="middle">₹88,805</text></svg></figure>
+<h4>The pay agreements</h4>
+<table class=""><thead><tr><th>Agreement</th><th>From</th><th>Starting basic</th><th>Rise in basic</th></tr></thead><tbody><tr><td>8th</td><td>November 2002</td><td class="num">₹10,000</td><td></td></tr><tr><td>9th</td><td>November 2007</td><td class="num">₹14,500</td><td class="num">45%</td></tr><tr><td>10th</td><td>November 2012</td><td class="num">₹23,700</td><td class="num">63%</td></tr><tr><td>11th</td><td>November 2017</td><td class="num">₹36,000</td><td class="num">52%</td></tr><tr><td>12th (now)</td><td>November 2022</td><td class="num">₹48,480</td><td class="num">35%</td></tr><tr><td>13th</td><td>due November 2027</td><td>not decided</td><td></td></tr></tbody></table>
+<ul><li>The rise in basic looks big because the old DA is merged into the new basic. The real rise in total pay is smaller: reported as about 17% in the 12th.</li><li>Agreements are usually signed late and the difference is paid later as <span class="term" title="Back pay, paid in one go after the agreement is signed">arrears</span>.</li><li><strong>Next one: due 1 November 2027.</strong> The Finance Ministry has asked for the talks to be finished in time. Websites guess a 15 to 20% rise. On ₹88,800 that would be about ₹13,300 to ₹17,800 a month more. This is a guess, not a promise.</li></ul>
+<h4>Year by year</h4>
+<table class="years"><thead><tr><th>Year</th><th>Pay</th><th>Year</th><th>Pay</th><th>Year</th><th>Pay</th></tr></thead><tbody><tr><td>2006</td><td class="num">₹13,716</td><td class="num">2013</td><td class="num">₹34,669</td><td class="num">2020</td><td class="num">₹57,290</td></tr><tr><td>2007</td><td class="num">₹17,316</td><td class="num">2014</td><td class="num">₹36,992</td><td class="num">2021</td><td class="num">₹60,057</td></tr><tr><td>2008</td><td class="num">₹18,796</td><td class="num">2015</td><td class="num">₹38,703</td><td class="num">2022</td><td class="num">₹73,941</td></tr><tr><td>2009</td><td class="num">₹20,905</td><td class="num">2016</td><td class="num">₹40,746</td><td class="num">2023</td><td class="num">₹79,124</td></tr><tr><td>2010</td><td class="num">₹22,972</td><td class="num">2017</td><td class="num">₹48,275</td><td class="num">2024</td><td class="num">₹81,655</td></tr><tr><td>2011</td><td class="num">₹24,994</td><td class="num">2018</td><td class="num">₹50,982</td><td class="num">2025</td><td class="num">₹84,204</td></tr><tr><td>2012</td><td class="num">₹31,323</td><td class="num">2019</td><td class="num">₹54,255</td><td class="num">2026</td><td class="num">₹88,805</td></tr></tbody></table>
+<div class="pager"><button data-go="s5">← Salary today</button><button data-go="s7">Pay with age →</button></div></section>
+<section class="stage-section" id="s7" data-sec="7"><h3>7. Pay with age</h3>
+<p>Example: an officer who is 30 now and has just joined. Bank officers retire at 60, so almost 30 working years are ahead, up to 2056.</p>
+<p><strong>Take-home a month at today's rates.</strong> Read these as "what a person at that stage gets today" <span class="tag t-calc">worked out</span>.</p>
+<figure class="card fig"><figcaption>Take-home a month by age, at today’s rates</figcaption><div class="legend"><span><i style="background:#6A4CE2"></i>Quick promotions</span><span><i style="background:#1297AC"></i>Steady promotions</span><span><i style="background:#E07A1F"></i>Never promoted</span></div><svg class="chart" id="agechart" viewBox="0 0 1200 330" role="img" aria-label="Take-home by age on three promotion paths"><line x1="64" x2="1010" y1="294.0" y2="294.0" class="axis"/><text x="56" y="298.0" class="tick" text-anchor="end">₹50k</text><line x1="64" x2="1010" y1="224.5" y2="224.5" class="grid"/><text x="56" y="228.5" class="tick" text-anchor="end">₹1.0 lakh</text><line x1="64" x2="1010" y1="155.0" y2="155.0" class="grid"/><text x="56" y="159.0" class="tick" text-anchor="end">₹1.5 lakh</text><line x1="64" x2="1010" y1="85.5" y2="85.5" class="grid"/><text x="56" y="89.5" class="tick" text-anchor="end">₹2.0 lakh</text><line x1="64" x2="1010" y1="16.0" y2="16.0" class="grid"/><text x="56" y="20.0" class="tick" text-anchor="end">₹2.5 lakh</text><text x="64.0" y="318" class="tick" text-anchor="middle">age 30</text><text x="227.1" y="318" class="tick" text-anchor="middle">35</text><text x="390.2" y="318" class="tick" text-anchor="middle">40</text><text x="553.3" y="318" class="tick" text-anchor="middle">45</text><text x="716.4" y="318" class="tick" text-anchor="middle">50</text><text x="879.5" y="318" class="tick" text-anchor="middle">55</text><text x="1010.0" y="318" class="tick" text-anchor="middle">59</text><path d="M64.0,249.2 L96.6,244.7 L129.2,240.1 L161.9,235.6 L194.5,220.1 L227.1,215.6 L259.7,210.5 L292.3,205.3 L325.0,181.0 L357.6,176.2 L390.2,171.4 L422.8,166.6 L455.4,149.7 L488.1,144.7 L520.7,139.6 L553.3,134.6 L585.9,129.9 L618.6,119.5 L651.2,114.3 L683.8,109.1 L716.4,103.4 L749.0,87.4 L781.7,81.1 L814.3,74.9 L846.9,68.6 L879.5,55.5 L912.1,48.8 L944.8,42.0 L977.4,35.2 L1010.0,35.2" fill="none" stroke="#6A4CE2" stroke-width="2.5" stroke-linejoin="round"/><circle cx="1010.0" cy="35.2" r="4.5" fill="#6A4CE2" stroke="#fff" stroke-width="2"/><text x="1022.0" y="34.2" class="val">₹2,36,200</text><text x="1022.0" y="49.2" class="tick">Quick promotions</text><path d="M64.0,249.2 L96.6,244.7 L129.2,240.1 L161.9,235.6 L194.5,231.1 L227.1,226.8 L259.7,220.1 L292.3,215.6 L325.0,210.5 L357.6,205.3 L390.2,200.2 L422.8,195.3 L455.4,181.0 L488.1,176.2 L520.7,171.4 L553.3,166.6 L585.9,162.1 L618.6,157.6 L651.2,144.7 L683.8,139.6 L716.4,134.6 L749.0,129.9 L781.7,124.7 L814.3,119.5 L846.9,114.3 L879.5,109.1 L912.1,103.4 L944.8,97.6 L977.4,97.6 L1010.0,91.4" fill="none" stroke="#1297AC" stroke-width="2.5" stroke-linejoin="round"/><circle cx="1010.0" cy="91.4" r="4.5" fill="#1297AC" stroke="#fff" stroke-width="2"/><text x="1022.0" y="90.4" class="val">₹1,95,700</text><text x="1022.0" y="105.4" class="tick">Steady promotions</text><path d="M64.0,249.2 L96.6,244.7 L129.2,240.1 L161.9,235.6 L194.5,231.1 L227.1,226.8 L259.7,227.3 L292.3,226.3 L325.0,221.9 L357.6,217.4 L390.2,212.4 L422.8,207.3 L455.4,202.3 L488.1,197.3 L520.7,192.6 L553.3,187.9 L585.9,183.2 L618.6,178.5 L651.2,173.8 L683.8,169.1 L716.4,169.1 L749.0,164.4 L781.7,164.4 L814.3,160.1 L846.9,160.1 L879.5,155.2 L912.1,155.2 L944.8,150.3 L977.4,150.3 L1010.0,145.5" fill="none" stroke="#E07A1F" stroke-width="2.5" stroke-linejoin="round"/><circle cx="1010.0" cy="145.5" r="4.5" fill="#E07A1F" stroke="#fff" stroke-width="2"/><text x="1022.0" y="144.5" class="val">₹1,56,800</text><text x="1022.0" y="159.5" class="tick">Never promoted</text><g class="hit vl" data-tip="Age 30|Quick promotions: ₹82,200|Steady promotions: ₹82,200|Never promoted: ₹82,200"><rect x="47.7" y="16" width="32.6" height="278" fill="transparent"/><line x1="64.0" x2="64.0" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 31|Quick promotions: ₹85,500|Steady promotions: ₹85,500|Never promoted: ₹85,500"><rect x="80.3" y="16" width="32.6" height="278" fill="transparent"/><line x1="96.6" x2="96.6" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 32|Quick promotions: ₹88,800|Steady promotions: ₹88,800|Never promoted: ₹88,800"><rect x="112.9" y="16" width="32.6" height="278" fill="transparent"/><line x1="129.2" x2="129.2" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 33|Quick promotions: ₹92,000|Steady promotions: ₹92,000|Never promoted: ₹92,000"><rect x="145.6" y="16" width="32.6" height="278" fill="transparent"/><line x1="161.9" x2="161.9" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 34|Quick promotions: ₹1,03,200|Steady promotions: ₹95,300|Never promoted: ₹95,300"><rect x="178.2" y="16" width="32.6" height="278" fill="transparent"/><line x1="194.5" x2="194.5" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 35|Quick promotions: ₹1,06,400|Steady promotions: ₹98,400|Never promoted: ₹98,400"><rect x="210.8" y="16" width="32.6" height="278" fill="transparent"/><line x1="227.1" x2="227.1" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 36|Quick promotions: ₹1,10,100|Steady promotions: ₹1,03,200|Never promoted: ₹98,000"><rect x="243.4" y="16" width="32.6" height="278" fill="transparent"/><line x1="259.7" x2="259.7" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 37|Quick promotions: ₹1,13,800|Steady promotions: ₹1,06,400|Never promoted: ₹98,700"><rect x="276.0" y="16" width="32.6" height="278" fill="transparent"/><line x1="292.3" x2="292.3" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 38|Quick promotions: ₹1,31,300|Steady promotions: ₹1,10,100|Never promoted: ₹1,01,900"><rect x="308.7" y="16" width="32.6" height="278" fill="transparent"/><line x1="325.0" x2="325.0" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 39|Quick promotions: ₹1,34,800|Steady promotions: ₹1,13,800|Never promoted: ₹1,05,100"><rect x="341.3" y="16" width="32.6" height="278" fill="transparent"/><line x1="357.6" x2="357.6" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 40|Quick promotions: ₹1,38,200|Steady promotions: ₹1,17,500|Never promoted: ₹1,08,700"><rect x="373.9" y="16" width="32.6" height="278" fill="transparent"/><line x1="390.2" x2="390.2" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 41|Quick promotions: ₹1,41,600|Steady promotions: ₹1,21,000|Never promoted: ₹1,12,300"><rect x="406.5" y="16" width="32.6" height="278" fill="transparent"/><line x1="422.8" x2="422.8" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 42|Quick promotions: ₹1,53,800|Steady promotions: ₹1,31,300|Never promoted: ₹1,16,000"><rect x="439.1" y="16" width="32.6" height="278" fill="transparent"/><line x1="455.4" x2="455.4" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 43|Quick promotions: ₹1,57,400|Steady promotions: ₹1,34,800|Never promoted: ₹1,19,600"><rect x="471.8" y="16" width="32.6" height="278" fill="transparent"/><line x1="488.1" x2="488.1" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 44|Quick promotions: ₹1,61,000|Steady promotions: ₹1,38,200|Never promoted: ₹1,22,900"><rect x="504.4" y="16" width="32.6" height="278" fill="transparent"/><line x1="520.7" x2="520.7" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 45|Quick promotions: ₹1,64,700|Steady promotions: ₹1,41,600|Never promoted: ₹1,26,300"><rect x="537.0" y="16" width="32.6" height="278" fill="transparent"/><line x1="553.3" x2="553.3" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 46|Quick promotions: ₹1,68,000|Steady promotions: ₹1,44,900|Never promoted: ₹1,29,700"><rect x="569.6" y="16" width="32.6" height="278" fill="transparent"/><line x1="585.9" x2="585.9" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 47|Quick promotions: ₹1,75,500|Steady promotions: ₹1,48,100|Never promoted: ₹1,33,100"><rect x="602.2" y="16" width="32.6" height="278" fill="transparent"/><line x1="618.6" x2="618.6" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 48|Quick promotions: ₹1,79,300|Steady promotions: ₹1,57,400|Never promoted: ₹1,36,500"><rect x="634.9" y="16" width="32.6" height="278" fill="transparent"/><line x1="651.2" x2="651.2" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 49|Quick promotions: ₹1,83,000|Steady promotions: ₹1,61,000|Never promoted: ₹1,39,900"><rect x="667.5" y="16" width="32.6" height="278" fill="transparent"/><line x1="683.8" x2="683.8" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 50|Quick promotions: ₹1,87,200|Steady promotions: ₹1,64,700|Never promoted: ₹1,39,900"><rect x="700.1" y="16" width="32.6" height="278" fill="transparent"/><line x1="716.4" x2="716.4" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 51|Quick promotions: ₹1,98,700|Steady promotions: ₹1,68,000|Never promoted: ₹1,43,200"><rect x="732.7" y="16" width="32.6" height="278" fill="transparent"/><line x1="749.0" x2="749.0" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 52|Quick promotions: ₹2,03,200|Steady promotions: ₹1,71,800|Never promoted: ₹1,43,200"><rect x="765.3" y="16" width="32.6" height="278" fill="transparent"/><line x1="781.7" x2="781.7" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 53|Quick promotions: ₹2,07,700|Steady promotions: ₹1,75,500|Never promoted: ₹1,46,400"><rect x="798.0" y="16" width="32.6" height="278" fill="transparent"/><line x1="814.3" x2="814.3" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 54|Quick promotions: ₹2,12,200|Steady promotions: ₹1,79,300|Never promoted: ₹1,46,400"><rect x="830.6" y="16" width="32.6" height="278" fill="transparent"/><line x1="846.9" x2="846.9" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 55|Quick promotions: ₹2,21,500|Steady promotions: ₹1,83,000|Never promoted: ₹1,49,900"><rect x="863.2" y="16" width="32.6" height="278" fill="transparent"/><line x1="879.5" x2="879.5" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 56|Quick promotions: ₹2,26,400|Steady promotions: ₹1,87,200|Never promoted: ₹1,49,900"><rect x="895.8" y="16" width="32.6" height="278" fill="transparent"/><line x1="912.1" x2="912.1" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 57|Quick promotions: ₹2,31,300|Steady promotions: ₹1,91,300|Never promoted: ₹1,53,300"><rect x="928.4" y="16" width="32.6" height="278" fill="transparent"/><line x1="944.8" x2="944.8" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 58|Quick promotions: ₹2,36,200|Steady promotions: ₹1,91,300|Never promoted: ₹1,53,300"><rect x="961.1" y="16" width="32.6" height="278" fill="transparent"/><line x1="977.4" x2="977.4" y1="16" y2="294" class="cross"/></g><g class="hit vl" data-tip="Age 59|Quick promotions: ₹2,36,200|Steady promotions: ₹1,95,700|Never promoted: ₹1,56,800"><rect x="993.7" y="16" width="32.6" height="278" fill="transparent"/><line x1="1010.0" x2="1010.0" y1="16" y2="294" class="cross"/></g></svg></figure>
+<table class=""><thead><tr><th>Age</th><th>Years as officer</th><th>Never promoted</th><th>Steady promotions</th><th>Quick promotions</th></tr></thead><tbody><tr class="hot"><td><strong>30 (now)</strong></td><td class="num">0</td><td class="num">₹82,200</td><td class="num">₹82,200</td><td class="num">₹82,200</td></tr><tr><td>32</td><td class="num">2</td><td class="num">₹88,800</td><td class="num">₹88,800</td><td class="num">₹88,800</td></tr><tr><td>35</td><td class="num">5</td><td class="num">₹98,400</td><td class="num">₹98,400</td><td>₹1,06,400 (Manager)</td></tr><tr><td>40</td><td class="num">10</td><td class="num">₹1,08,700</td><td>₹1,17,500 (Manager)</td><td>₹1,38,200 (Senior Manager)</td></tr><tr><td>45</td><td class="num">15</td><td class="num">₹1,26,300</td><td>₹1,41,600 (Senior Manager)</td><td>₹1,64,700 (Chief Manager)</td></tr><tr><td>50</td><td class="num">20</td><td class="num">₹1,39,900</td><td>₹1,64,700 (Chief Manager)</td><td>₹1,87,200 (<span class="term" title="Assistant General Manager">AGM</span>)</td></tr><tr><td>55</td><td class="num">25</td><td class="num">₹1,49,900</td><td>₹1,83,000 (AGM)</td><td>₹2,21,500 (<span class="term" title="General Manager">GM</span>)</td></tr></tbody></table>
+<ul><li><strong>Steady</strong> means a promotion about every 6 years. <strong>Quick</strong> means every 4 to 5 years, which few people manage.</li></ul>
+<h4>In that year's money</h4>
+<p>If bank pay rises only 6% a year (slower than the 8.1% of the last 10 years), the monthly pay <strong>before deductions</strong> on the steady path could be:</p>
+<table class=""><thead><tr><th>Age</th><th>Today's rates</th><th>In that year's rupees (illustration)</th></tr></thead><tbody><tr><td>35</td><td class="num">₹1,06,400</td><td class="num">about ₹1.4 lakh</td></tr><tr><td>40</td><td class="num">₹1,37,600</td><td class="num">about ₹2.5 lakh</td></tr><tr><td>45</td><td class="num">₹1,71,100</td><td class="num">about ₹4.1 lakh</td></tr><tr><td>50</td><td class="num">₹2,05,200</td><td class="num">about ₹6.6 lakh</td></tr></tbody></table>
+<p>These look big, but prices will have risen too. Use the first table to judge the lifestyle.</p>
+<div class="pager"><button data-go="s6">← Salary growth in 20 years</button><button data-go="s8">Promotions and transfers →</button></div></section>
+<section class="stage-section" id="s8" data-sec="8"><h3>8. Promotions and transfers</h3>
+<h4>How hard each step is</h4>
+<p>The years and exams for each step are in <a href="#s2">section 2</a>.</p>
+<table class=""><thead><tr><th>Step</th><th>How hard</th><th>Why</th></tr></thead><tbody><tr><td>I to II (Manager)</td><td>Medium</td><td>A test one can prepare for, and the most posts</td></tr><tr><td>II to III (Senior Manager)</td><td>Medium to hard</td><td>The same kind of test, fewer posts</td></tr><tr><td>III to IV (Chief Manager)</td><td>Hard</td><td>Few posts, and usually a transfer</td></tr><tr><td>IV to V (<span class="term" title="Assistant General Manager">AGM</span>)</td><td>Very hard</td><td>Very few posts, group discussion</td></tr><tr><td>V to VII (<span class="term" title="Deputy General Manager">DGM</span>, <span class="term" title="General Manager">GM</span>)</td><td>Rare</td><td>A small number of posts in the whole bank</td></tr></tbody></table>
+<p>"How hard" is an opinion, not a published rating.</p>
+<ul><li><strong>The written test:</strong> 100 marks (banking 70, computer 15, English 15), then a 25-mark interview. Pass marks: 50% in the test, 30% in the interview, 50% overall.</li><li><strong>Earliest this officer can be a Manager <span class="tag t-calc">worked out</span>:</strong> about April 2030. Without the written test, about April 2032, or April 2031 with <span class="term" title="Certified Associate of the Indian Institute of Bankers: the harder of the two banking exams">CAIIB</span>.</li><li><strong>Village service comes first.</strong> The bank's service rules ask for 2 years in a row in a rural branch before Scale II. Ahmedabad city would not count. The promotion policy was revised in 2024-25, so this should be confirmed.</li><li><strong>Promotions given:</strong> 880 officers in 2024-25 and 1,203 the year before, at all levels, out of about 20,000 officers. That is not one officer's chance: most are not eligible in a given year.</li><li>The bank doesn't publish pass rates or the number of Scale II posts.</li></ul>
+<h4>What helps most</h4>
+<ul><li><strong><span class="term" title="Junior Associate of the Indian Institute of Bankers: the first of the two banking exams">JAIIB</span> and CAIIB</strong>, the two banking exams. Together they add 3 increments, about ₹9,800 a month in take-home at today's rates. They are not easy: in 2024-25 only about 1 in 7 to 1 in 9 passed JAIIB, and about 1 in 5 passed CAIIB <span class="tag t-rep">reported</span>. JAIIB may need no new exam on Route 2, because <span class="term" title="Diploma in Banking and Finance: an exam of the Indian Institute of Banking and Finance, equal to JAIIB">DBF</span> can be converted to it.</li><li><strong>Loan (credit) experience.</strong> Banks value it for bigger branches and head-office posts.</li><li><strong>Being ready to move.</strong> Promotion often comes with a transfer.</li></ul>
+<h4>Transfers</h4>
+<ul><li>Rule: every officer can be sent to any branch or place in India <span class="tag t-off">official</span>.</li><li>Since 2025-26 the government asks banks to keep officers up to Scale III in their own language region as far as possible. So a posting in the home state is possible, but nobody can promise it.</li><li><strong>Pay after a move from Ahmedabad:</strong> the same in Chennai. In Tirunelveli the take-home would be about ₹80,200, because the city allowances are lower.</li></ul>
+<div class="pager"><button data-go="s7">← Pay with age</button><button data-go="s9">The bank and its news →</button></div></section>
+<section class="stage-section" id="s9" data-sec="9"><h3>9. The bank and its news</h3>
+<ul><li>Started in 1911; taken over by the government in 1969. The government owns 81.19%.</li><li>4,622 branches and 3,820 ATMs (30 September 2026). About 34,000 staff, nearly 21,000 of them officers.</li><li>It had a bad period: <span class="term" title="Reserve Bank of India: the regulator of all banks">RBI</span> put it under restrictions from 2017 to 2022. It has recovered well since.</li></ul>
+<table class=""><thead><tr><th>Profit</th><th>₹ crore</th></tr></thead><tbody><tr><td>2022-23</td><td class="num">1,582</td></tr><tr><td>2023-24</td><td class="num">2,549</td></tr><tr><td>2024-25</td><td class="num">3,785</td></tr><tr><td>2025-26</td><td class="num">4,369</td></tr><tr><td>April to September 2026</td><td class="num">2,793</td></tr></tbody></table>
+<h4>Latest news</h4>
+<ul><li><strong>22 December 2026:</strong> the government told Parliament it has no plan to sell or merge government banks.</li><li><strong>3 December 2026:</strong> three bank unions called a strike against the sale of IDBI Bank. That is a different bank; its sale is approved but not complete.</li><li><strong>November 2026:</strong> DA went up from 27.83% to 31.33%, so every officer's pay rose.</li><li><strong>October 2026:</strong> July-September profit was ₹1,469 crore, up 21%. Bad loans fell to 2.39% from 3.01% a year before.</li><li><strong>2026-27 plan:</strong> about 150 new branches and about 1,000 new probationary officers.</li><li><strong>May 2026:</strong> the government sold about 8% of the bank's shares, and still owns 81.19%. It must come down to 75% over time. That does not make it a private bank.</li><li><strong>Five-day week:</strong> unions and banks are still talking. Not decided.</li></ul>
+<p><strong>What it means for an officer:</strong> no announced plan puts these jobs at risk. A merger with another government bank is possible some day, but nothing is planned now.</p>
+<div class="pager"><button data-go="s8">← Promotions and transfers</button><button data-go="s10">Branches in Tamil Nadu →</button></div></section>
+<section class="stage-section" id="s10" data-sec="10"><h3>10. Branches in Tamil Nadu</h3>
+<p><strong>About 200 branches.</strong> Counted from the <span class="term" title="The code that identifies each bank branch">IFSC</span> list of 1 September 2026: 210 entries, minus 5 zonal and regional offices and 5 special offices. The bank's own state total was not found. The bank has 685 branches in the whole southern region.</p>
+<p>Main offices: zonal office in Chennai; regional offices in <strong>Chennai, Coimbatore, Madurai and Trichy</strong>.</p>
+<table class=""><thead><tr><th>City</th><th>Branches</th></tr></thead><tbody><tr><td>Chennai</td><td>23, plus about 11 in the suburbs (Ambattur, Avadi, Pallavaram, Porur, Tambaram side and others)</td></tr><tr><td>Coimbatore</td><td>10, plus Singanallur, Kalapatti and Nanjundapuram</td></tr><tr><td>Madurai</td><td>7, plus Vadipatti</td></tr><tr><td>Trichy</td><td class="num">4</td></tr><tr><td>Nagercoil, Pudukkottai</td><td>3 each</td></tr><tr><td>Tirunelveli</td><td>2, plus Palayamkottai</td></tr><tr><td>Salem, Vellore, Thanjavur, Cuddalore, Karur, Thoothukudi, Theni, Ooty, Kanchipuram, Krishnagiri, Sivaganga, Kodaikanal, Udumalpet, Arakkonam</td><td>2 each</td></tr></tbody></table>
+<p>One branch each in: Erode, Tiruppur, Dindigul, Dharmapuri, Hosur, Namakkal, Komarapalayam, Karaikudi, Sivakasi, Virudhunagar, Rajapalayam, Kovilpatti, Kumbakonam, Mayiladuthurai, Nagapattinam, Tiruvarur, Chidambaram, Villupuram, Kallakurichi, Panruti, Perambalur, Ariyalur, Ranipet, Arni, Gudiyatham, Tiruvallur, Sriperumbudur, Pollachi, Coonoor, Kotagiri, Gobichettipalayam, Sathyamangalam, Mettur, Paramkudi, Manamadurai, Ramanathapuram and Ambasamudram. The rest are in small towns and villages.</p>
+<p><strong>In and around Tirunelveli:</strong> Tirunelveli Town (Car Street), Tirunelveli Junction (S.N. High Road) and Samadhanapuram in Palayamkottai; then Ambasamudram, Alwarkurichi, Mukkudal, Keelapavoor, Sivagiri, Uthumalai and Karaichuthu Uvari.</p>
+<p>A few of the 200 are small counters inside a college, mill or hospital.</p>
+<div class="pager"><button data-go="s9">← The bank and its news</button><button data-go="s11">The letter and salary slip →</button></div></section>
+<section class="stage-section" id="s11" data-sec="11"><h3>11. The letter and salary slip</h3>
+<ol><li><strong>Joining date as an officer</strong> (appointment letter): it decides the increments, the probation and the first promotion date.</li><li><strong>Basic pay</strong> (salary slip): ₹48,480 means no increment yet, and each increment adds ₹2,000. It is only a clue, because passing <span class="term" title="Junior Associate of the Indian Institute of Bankers: the first of the two banking exams">JAIIB</span> also adds one.</li><li><strong>House rent allowance:</strong> if it is missing, the bank is probably paying the rent.</li><li><strong>Loan deductions:</strong> a course loan or any other staff loan comes out of the take-home.</li><li><strong>Bond and probation</strong> (appointment letter): the amount, and until when.</li></ol>
+<div class="pager"><button data-go="s10">← Branches in Tamil Nadu</button><button data-go="s12">How it was worked out →</button></div></section>
+<section class="stage-section" id="s12" data-sec="12"><h3>12. How it was worked out</h3>
+<ul><li>Rates used: basic pay from the 12th agreement; special allowance 26.5%; DA 31.33% on basic, special and learning allowance; house rent 10% (Ahmedabad is in the bank's top city class); city allowance ₹2,300.</li><li>Pension: 10% from the officer and 14% from the bank, on basic and its DA only.</li><li>Tax: new system for 2026-27, standard deduction ₹75,000, no tax up to ₹12 lakh of taxable income.</li><li>Older years use that year's own basic, DA, special allowance, house rent and city allowance. For 2022 and 2023 the DA is converted to the new method, because the agreement was signed only in March 2024.</li><li>The promotion paths are examples. Pay after a promotion is an approximation of the rules.</li><li>The 3 weeks of IBPS <span class="term" title="Probationary Officer: a newly joined officer, on trial for 2 years">PO</span> training is from the 2026 batch's notice. Earlier batches may have differed a little.</li><li>The rent, bonus and other benefits are from a June 2024 paper; the limits may have gone up since.</li><li>The course loan table assumes the full ₹4.75 lakh at 9%. The loan letter has the real amount, rate and period.</li><li>Not confirmed: whether the bank gives the <span class="term" title="Junior Associate of the Indian Institute of Bankers: the first of the two banking exams">JAIIB</span> increment for a converted <span class="term" title="Diploma in Banking and Finance: an exam of the Indian Institute of Banking and Finance, equal to JAIIB">DBF</span>.</li><li>The Gujarat professional tax (₹200) is assumed.</li><li>Not found: applicants per post, promotion pass rates, Central Bank's own rule for <span class="term" title="Deputy General Manager">DGM</span> and <span class="term" title="General Manager">GM</span>, number of Scale II posts, an official Tamil Nadu branch total.</li><li>Branch counts come from a public <span class="term" title="The code that identifies each bank branch">IFSC</span> list, whose town and district names are sometimes old or wrong.</li></ul>
+<div class="pager"><button data-go="s11">← The letter and salary slip</button><button data-go="s13">Sources →</button></div></section>
+<section class="stage-section" id="s13" data-sec="13"><h3>13. Sources</h3>
+<p>Hiring:</p>
+<ul class="srcs"><li><a href="https://centralbank.bank.in/sites/default/files/01-PGDBF-Notification.pdf" target="_blank" rel="noopener">Central Bank: Credit Officer (PGDBF) notification</a></li><li><a href="https://www.bankersadda.com/wp-content/uploads/multisite/2025/08/26195755/Notification_Credit-Officer-in-JMG-Scale-I-upon-passing-PGDBF-Declaration-of-Results.pdf" target="_blank" rel="noopener">Central Bank: course notice: Bangalore classes, fee, loan and refund</a></li><li><a href="https://centralbank.bank.in/sites/default/files/Notification_%20PO.pdf" target="_blank" rel="noopener">Central Bank: notice to new IBPS POs, 3 weeks of training</a></li><li><a href="https://www.bankersadda.com/central-bank-of-india-credit-officer-waiting-list-2025/" target="_blank" rel="noopener">Course start, October 2025</a></li><li><a href="https://centralbank.bank.in/en/recruitments" target="_blank" rel="noopener">Second batch, 7 December 2026 (bank's recruitments page)</a></li><li><a href="https://govtjobsalert.in/central-bank-credit-officer-pgdbf-final-selection-2026/" target="_blank" rel="noopener">First batch joining on 5 October 2026</a></li><li><a href="https://doc.sarkariresults.org.in/upload/Detailed-Notification_CRP-PO-XIV_final-1.pdf" target="_blank" rel="noopener">IBPS PO 2024 notification</a></li><li><a href="https://cdn-images.prepp.in/public/image/IBPS_PO_2024_FINAL_CUTOFF_VACANCIES_b9fb1fbd06e28e032f13ecbfc3b6d04a.pdf" target="_blank" rel="noopener">IBPS PO 2024 final cut-off and vacancies</a></li><li><a href="https://www.bankersadda.com/ibps-po-2026-service-bond/" target="_blank" rel="noopener">Bond amounts, bank by bank</a></li></ul>
+<p>Pay:</p>
+<ul class="srcs"><li><a href="https://centralbank.bank.in/sites/default/files/2024-08/HR-Facilities-to-POs-and-Directly-Recruited-Officers_26062024.pdf" target="_blank" rel="noopener">Central Bank: facilities for Probationary Officers</a></li><li><a href="https://aiboc.org/wp-content/uploads/2024/03/06_2024_aiboc_9th_joint_note__.pdf" target="_blank" rel="noopener">9th Joint Note, officers' pay from November 2022 (AIBOC)</a></li><li><a href="https://sbi.bank.in/documents/17826/21606/050924-e-CIRCULAR+9TH+JOINT+NOTE+SALARY+REVISION+OF+OFFICERS.pdf/44a8586d-f728-aa1a-e472-d7dac62ab401?t=1725517531955" target="_blank" rel="noopener">SBI circular on the same agreement</a></li><li><a href="https://www.staffnews.in/2026/11/bank-dearness-allowance-for-nov-26-dec-26-and-jan-27-under-xii-bps.html" target="_blank" rel="noopener">DA order, November 2026 to January 2027</a></li><li><a href="https://maxutils.com/bws/bank-da-slabs" target="_blank" rel="noopener">DA history</a> and <a href="https://bankersclub.in/da-for-bank-employees-2026/" target="_blank" rel="noopener">DA since 2024</a></li><li><a href="https://esbhgratuity.com/wp-content/uploads/2024/07/Scales-of-Pay.pdf" target="_blank" rel="noopener">Older scales of pay</a></li><li><a href="https://federationsbipa.com/wp-content/uploads/2026/02/410TH_BP_OFFICERS_CIRCULAR.pdf" target="_blank" rel="noopener">10th agreement</a> and <a href="https://federationsbipa.com/wp-content/uploads/2026/02/311TH_BIPARTITE_SETTLEMENT_OFFICERS.pdf" target="_blank" rel="noopener">11th agreement</a></li><li><a href="https://www.businesstoday.in/personal-finance/tax/story/income-tax-slabs-fy-2026-27-will-rates-change-from-april-1-under-new-tax-rules-details-523303-2026-04-01" target="_blank" rel="noopener">Income tax 2026-27</a></li><li><a href="https://bankersclub.in/13th-bipartite-settlement/" target="_blank" rel="noopener">Next pay agreement (13th)</a></li></ul>
+<p>Growth and transfers:</p>
+<ul class="srcs"><li><a href="https://financialservices.gov.in/sites/default/files/Act-Policies/2026-01/Central-Bank-Of-India--Officers_--Service-Regulations--1979.pdf" target="_blank" rel="noopener">Central Bank officers' service rules</a></li><li><a href="https://www.bankersadda.com/central-bank-of-india-promotion-exam-notification-2026/" target="_blank" rel="noopener">Central Bank promotion notice, October 2026</a></li><li><a href="https://bankersclub.in/bank-promotion-exam/" target="_blank" rel="noopener">Promotion test marks</a></li><li><a href="https://bankersclub.in/bank-promotion-chart/" target="_blank" rel="noopener">Promotion years up to General Manager (PNB policy)</a> and <a href="https://bankersclub.in/bank-of-india-promotion-policy/" target="_blank" rel="noopener">Bank of India policy</a></li><li><a href="https://www.iibf.org.in/documents/RulesSyllabus/2026/42_DBF-Final_23_2_26%20_Final_website_12_03_2026.pdf" target="_blank" rel="noopener">IIBF: DBF rules, including conversion to JAIIB</a></li><li><a href="https://bankersclub.in/caiib-salary-increment/" target="_blank" rel="noopener">CAIIB increments</a></li><li><a href="https://www.pw.live/jaiib-caiib/exams/jaiib-pass-percentage-2026-detailed-analysis-and-trends" target="_blank" rel="noopener">JAIIB pass rate</a> and <a href="https://www.pw.live/jaiib-caiib/exams/iibf-annual-report-2025-key-highlights" target="_blank" rel="noopener">CAIIB pass rate</a></li><li><a href="https://upstox.com/news/business-news/latest-updates/banks-told-to-update-transfer-policy-prioritise-women-employees-avoid-mid-year-disruptions/article-131428/" target="_blank" rel="noopener">Government advice on transfers</a></li><li><a href="https://centralbank.bank.in/sites/default/files/CBI-IAR2025-Stitched-File-27-06-2025-2212PM.pdf" target="_blank" rel="noopener">Central Bank annual report 2024-25 (staff and promotions)</a></li></ul>
+<p>The bank and the news:</p>
+<ul class="srcs"><li><a href="https://news.tulsian.ai/news/company-news/central-bank-of-india-corporate-presentation-2026-27.html" target="_blank" rel="noopener">Branch numbers, 30 September 2026</a></li><li><a href="https://indianmasterminds.com/news/central-bank-of-india-q2-fy27-results-net-profit-npa-243453/" target="_blank" rel="noopener">July-September 2026 results</a></li><li><a href="https://trak.in/stories/centre-rules-out-privatisation-or-merger-of-public-sector-banks/" target="_blank" rel="noopener">No plan to sell or merge government banks</a></li><li><a href="https://www.business-standard.com/industry/banking/bank-strike-december-3-2026-idbi-privatisation-bob-union-bank-disruption-126120300233_1.html" target="_blank" rel="noopener">3 December strike</a></li><li><a href="https://www.psuconnect.in/bank-news/idbi-bank-sale-to-fairfax-what-is-done-what-is-pending/69745" target="_blank" rel="noopener">IDBI Bank sale: what is done and pending</a></li><li><a href="https://www.psuconnect.in/bank-news/government-ofs-president-of-india-sells-8-08-stake-in-central-bank-of-india" target="_blank" rel="noopener">Government share sale, May 2026</a></li><li><a href="https://www.angelone.in/news/stocks/central-bank-of-india-plans-to-open-150-branches-hire-about-1-400-employees-in-fy27" target="_blank" rel="noopener">150 new branches and hiring</a></li><li><a href="https://www.moneylife.in/article/bank-strike-called-off-at-last-minute-as-ufbu-and-iba-agree-to-discuss-5day-banking/81772.html" target="_blank" rel="noopener">Five-day week talks</a></li><li><a href="https://en.wikipedia.org/wiki/Central_Bank_of_India" target="_blank" rel="noopener">Bank history</a></li></ul>
+<p>Branches:</p>
+<ul class="srcs"><li><a href="https://github.com/razorpay/ifsc" target="_blank" rel="noopener">IFSC list (Razorpay, 1 September 2026)</a></li><li><a href="https://centralbank.bank.in/en/regional-offices-list" target="_blank" rel="noopener">Central Bank regional offices</a></li></ul>
+<div class="pager"><button data-go="s12">← How it was worked out</button><span></span></div></section>
+</main>
+</div>
+<div id="tip"></div>
+<script>
+(function () {
+  var secs = document.querySelectorAll('.stage-section');
+  function go(id, push) {
+    var el = document.getElementById(id);
+    if (!el || !el.classList.contains('stage-section')) { id = 's1'; el = document.getElementById(id); }
+    secs.forEach(function (s) { s.classList.toggle('active', s === el); });
+    document.querySelectorAll('.navitem').forEach(function (b) { var on = b.dataset.sec === el.dataset.sec; b.classList.toggle('active', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    if (push) history.pushState(null, '', '#' + id);
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]'), a = e.target.closest('a[href^="#s"]');
+    if (b) go(b.dataset.go, true); else if (a) { e.preventDefault(); go(a.getAttribute('href').slice(1), true); }
+  });
+  window.addEventListener('popstate', function () { go(location.hash.slice(1), false); });
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  go(location.hash.slice(1) || 's1', false);
+  window.addEventListener('load', function () { window.scrollTo(0, 0); });
+  var tip = document.getElementById('tip');
+  document.querySelectorAll('.hit').forEach(function (g) {
+    g.addEventListener('mousemove', function (e) {
+      tip.textContent = g.dataset.tip.split('|').join('\n'); tip.style.display = 'block';
+      var x = e.clientX + 14; if (x + tip.offsetWidth > innerWidth - 10) x = e.clientX - tip.offsetWidth - 14;
+      tip.style.left = x + 'px'; tip.style.top = (e.clientY + 14) + 'px';
+    });
+    g.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
+  });
+})();
+</script>
+</body>
+</html>
